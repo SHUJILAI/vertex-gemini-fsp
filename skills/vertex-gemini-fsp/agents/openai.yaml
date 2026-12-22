@@ -1,4 +1,4 @@
 interface:
-  display_name: "Vertex Gemini｜八折核验与 JSON"
-  short_description: "核对 Google Cloud 消费承诺，按本人授权在本机生成 Vertex AI 服务账号凭证"
-  default_prompt: "使用 $vertex-gemini-fsp 检查我的 Google Cloud 项目和八折条件，帮我在本机生成独立服务账号 JSON。"
+  display_name: "Vertex Gemini｜配置与提额"
+  short_description: "代办 Vertex Gemini 接入、复用本机资料、核验八折并跟进吞吐申请"
+  default_prompt: "使用 $vertex-gemini-fsp 读取我已保存的配置，继续代办 Vertex Gemini 接入、八折核验及 Google Cloud 免费吞吐申请。"

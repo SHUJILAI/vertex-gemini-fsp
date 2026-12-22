@@ -19,8 +19,14 @@ python3 -B scripts/check_call.py --project example-prod-123 --slot app --locatio
 - **404**：核对发布方、项目、精确模型版本、调用方法和[模型支持地区](https://docs.cloud.google.com/gemini/platform/resources/locations)。域名和路径要属于同一区域。
 - **429**：先辨明是自家网关限流、项目配额、消费限制还是共享推理容量。看原始 Google 错误类型、请求时间、模型、区域、非敏感 request ID。不要根据某个 Key 的名称或一个 Unlimited 就认定容量无限。不要重复签发密钥、切换身份规避限流，或擅自调高开支上限。
 
-在 [Metrics Explorer](https://console.cloud.google.com/monitoring/metrics-explorer) 按模型、区域、服务档和状态码分组。可查 `aiplatform.googleapis.com/publisher/online_serving/paygo_request_count`、`paygo_limit`（有序列时）。`OPPORTUNISTIC` 提示共享优先阈值外的请求，仍需结合实际错误判断；缺指标不代表额度为零。不要把时间序列点数当作请求总量。Standard PayGo 的组织层级、优先阈值与 FSP、AI Studio 付费档和账单授信不同。
+在 [Metrics Explorer](https://console.cloud.google.com/monitoring/metrics-explorer) 按模型、请求档和状态码分组。实际地区用调用记录核实，不用聚合的 PayGo 指标反推。可查 `aiplatform.googleapis.com/publisher/online_serving/paygo_request_count`、`paygo_limit`（有序列时）。`OPPORTUNISTIC` 提示共享优先阈值外的请求，仍需结合实际错误判断；缺指标不代表额度为零。不要把时间序列点数当作请求总量。Standard PayGo 的组织层级、优先阈值与 FSP、AI Studio 付费档和账单授信不同。
 
 实际应用要减小突发，跨进程共享排队，减少冗长上下文；遵守驻留条件时可评估 global。仅对未输出且可安全重试的 429 采用有上限的随机指数退避。对照同模型、同流量窗口的 429 比例、完成率、延迟及费用。需要联系支持时，只在获得授权后发脱敏证据，请其核对层级与优先阈值；不附原始提示词、私钥或账单。
 
 官方：[429 处理](https://docs.cloud.google.com/gemini/platform/models/deploy/error-code-429) · [Standard PayGo](https://docs.cloud.google.com/gemini/platform/models/consumption-options/paygo/standard) · [监控](https://docs.cloud.google.com/gemini/platform/models/model-observability)
+
+## 给 Google 的申请依据
+
+[Standard PayGo](https://docs.cloud.google.com/gemini/platform/models/consumption-options/paygo/standard) 通常按组织滚动 30 日合格消费决定层级；优先吞吐按模型折算，不是通用的项目 RPM 硬上限。适用型号、区域和 Custom Tier 以当前官方页面为准。提交前核对是否存在独立的可调配额。若实际 429 密集，先在本机整理 UTC 时段、请求总数和失败数、突发与持续吞吐、退避效果。仅经额外批准后才分享必要的脱敏诊断证据，不把客户请求体写进邮件。预估吞吐是目标，不是历史证明。
+
+[监控说明](https://docs.cloud.google.com/gemini/platform/models/model-observability) · [官方工单建议](https://docs.cloud.google.com/support/docs/best-practices) · [可调配额管理](https://docs.cloud.google.com/docs/quotas/view-manage)
