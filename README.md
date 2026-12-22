@@ -2,7 +2,7 @@
 
 **给一个 Google Cloud 项目 ID，让 Codex 接着办。** 在你授权的电脑上核对 Vertex Gemini 接入和八折条件，按需生成本机服务账号 JSON，同时向 Google Cloud 申请复核吞吐、降低 429。下次说「继续」即可复用资料并查进度。
 
-[下载 Skill ZIP](https://github.com/SHUJILAI/vertex-gemini-fsp/raw/refs/heads/main/vertex-gemini-fsp.zip) · [查看源码](skills/vertex-gemini-fsp) · [资料与邮件流程](skills/vertex-gemini-fsp/references/operator.md) · [八折核验](skills/vertex-gemini-fsp/references/fsp.md) · [429 排查](skills/vertex-gemini-fsp/references/diagnose.md)
+[下载 Skill ZIP](https://github.com/SHUJILAI/vertex-gemini-fsp/raw/1658144ba611a9038b502a33510491e2f5f072ea/vertex-gemini-fsp.zip) · [查看源码](skills/vertex-gemini-fsp) · [资料与邮件流程](skills/vertex-gemini-fsp/references/operator.md) · [八折核验](skills/vertex-gemini-fsp/references/fsp.md) · [429 排查](skills/vertex-gemini-fsp/references/diagnose.md)
 
 ## 1　安装
 
